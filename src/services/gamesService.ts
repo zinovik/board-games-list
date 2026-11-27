@@ -38,7 +38,10 @@ export const fetchGames = async (): Promise<Game[]> => {
     const [version, ...protectors] = cswRow.comment.split('\n');
     const bestPlayersArray = cswRow.bggbestplayers.split(',').map(Number);
 
-    const digitalGameUrls = digitalGames[cswRow.objectname] ?? [];
+    const digitalGameUrls =
+      digitalGames[cswRow.objectname] ??
+      digitalGames[`${cswRow.objectname}|${cswRow.objectid}`] ??
+      [];
 
     return {
       name: cswRow.objectname,
