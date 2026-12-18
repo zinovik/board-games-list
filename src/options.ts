@@ -179,20 +179,39 @@ export const filterOptions: {
 
   {
     options: [
+      { value: '2027', label: '2027' },
       { value: '2026', label: '2026' },
       { value: '2025', label: '2025' },
       { value: '2024', label: '2024' },
       { value: '2023', label: '2023' },
       { value: '2022', label: '2022' },
+      { value: '2021', label: '2021' },
+      { value: '2020', label: '2020' },
+      { value: '2019', label: '2019' },
+      { value: '2018', label: '2018' },
     ],
     check: (game: Game, value: string) => {
       switch (value) {
+        case '2027':
+          return game.year === 2027;
         case '2026':
           return game.year === 2026;
         case '2025':
           return game.year === 2025;
         case '2024':
           return game.year === 2024;
+        case '2023':
+          return game.year === 2023;
+        case '2022':
+          return game.year === 2022;
+        case '2021':
+          return game.year === 2021;
+        case '2020':
+          return game.year === 2020;
+        case '2019':
+          return game.year === 2019;
+        case '2018':
+          return game.year === 2018;
         default:
           return false;
       }
