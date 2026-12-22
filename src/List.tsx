@@ -53,7 +53,7 @@ const List: React.FC<ListProps> = ({
     ),
   );
 
-  const sortedGames = filteredGames.sort((a, b) => {
+  const sortedGames = [...filteredGames].sort((a, b) => {
     if (!a[sort] && !b[sort]) return 0;
     if (!a[sort]) return 1;
     if (!b[sort]) return -1;
