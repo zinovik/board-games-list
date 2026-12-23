@@ -34,42 +34,50 @@ export const fetchGames = async (): Promise<Game[]> => {
     return cswRow;
   });
 
-  return cswRows.map((cswRow) => {
-    const [version, ...protectors] = cswRow.comment.split('\n');
-    const bestPlayersArray = cswRow.bggbestplayers.split(',').map(Number);
+  return [
+    ...cswRows.map((cswRow) => {
+      const [version, ...protectors] = cswRow.comment.split('\n');
+      const bestPlayersArray = cswRow.bggbestplayers.split(',').map(Number);
 
-    const digitalGameUrls =
-      digitalGames[cswRow.objectname] ??
-      digitalGames[`${cswRow.objectname}|${cswRow.objectid}`] ??
-      [];
+      const digitalGameUrls =
+        digitalGames[cswRow.objectname] ??
+        digitalGames[`${cswRow.objectname}|${cswRow.objectid}`] ??
+        [];
 
-    return {
-      name: cswRow.objectname,
-      year: Number(cswRow.yearpublished),
-      id: Number(cswRow.objectid),
-      ownedCity:
-        cswRow.own === '1'
-          ? cswRow.prevowned === '1'
-            ? Cities.Warszawa
-            : Cities.Brest
-          : undefined,
-      version: version,
-      protectors: protectors.join(', '),
-      isPlayed: cswRow.wishlist === '1',
-      isPlayedOnlineOnly:
-        cswRow.wishlist === '1' && cswRow.wishlistpriority === '3',
-      rank: cswRow.rank !== '0' ? Number(cswRow.rank) : undefined,
-      maxPlayers: Number(cswRow.maxplayers),
-      bestPlayers:
-        bestPlayersArray.reduce((a, b) => a + b, 0) / bestPlayersArray.length,
-      weight: Math.round(Number(cswRow.avgweight) * 100) / 100,
-      isExpansion: cswRow.itemtype !== 'standalone',
-      playingTime: Number(cswRow.playingtime),
-      boardGameArena: digitalGameUrls.find((url) =>
-        url.includes('boardgamearena'),
-      ),
-      yucata: digitalGameUrls.find((url) => url.includes('yucata')),
-      numOwned: Number(cswRow.numowned),
-    };
+      return {
+        name: cswRow.objectname,
+        year: Number(cswRow.yearpublished),
+        id: Number(cswRow.objectid),
+        ownedCity:
+          cswRow.own === '1'
+            ? cswRow.prevowned === '1'
+              ? Cities.Warszawa
+              : Cities.Brest
+            : undefined,
+        version: version,
+        protectors: protectors.join(', '),
+        isPlayed: cswRow.wishlist === '1',
+        isPlayedOnlineOnly:
+          cswRow.wishlist === '1' && cswRow.wishlistpriority === '3',
+        rank: cswRow.rank !== '0' ? Number(cswRow.rank) : undefined,
+        maxPlayers: Number(cswRow.maxplayers),
+        bestPlayers:
+          bestPlayersArray.reduce((a, b) => a + b, 0) / bestPlayersArray.length,
+        weight: Math.round(Number(cswRow.avgweight) * 100) / 100,
+        isExpansion: cswRow.itemtype !== 'standalone',
+        playingTime: Number(cswRow.playingtime),
+        boardGameArena: digitalGameUrls.find((url) =>
+          url.includes('boardgamearena'),
+        ),
+        yucata: digitalGameUrls.find((url) => url.includes('yucata')),
+        numOwned: Number(cswRow.numowned),
+      };
+    }),
+  ].sort((a, b) => {
+    if (!a.rank && !b.rank) return 0;
+    if (!a.rank) return 1;
+    if (!b.rank) return -1;
+
+    return a.rank - b.rank;
   });
 };
